@@ -3,7 +3,6 @@
 - [Changing Form Definition](#changing-form-definition)
 - [Change the validators dynamically](#change-the-validators-dynamically)
 - [Disabling fields](#disabling-fields)
-- [The `alwaysValid` validator](#the-alwaysvalid-validator)
 
 ## Changing Form Definition
 
@@ -114,56 +113,3 @@ We also set the initial value of `isEmployed` to false. This isn't really necess
 > property, not adding a handler. If you set it again somewhere else in your code the first value will
 > be lost. I recommend only setting these in one place in the code and typically right after the
 > `getFormManager` call.
-
-## The `alwaysValid` validator
-
-`simple-form` exposes an `alwaysValid` validator which always returns `undefined` meaning no error.
-
-This can come in handy when constructing an array of validators dynamically.
-
-Assume our component has a prop telling if `age` is a required field.
-
-```ts
-type Props = {
-  ageRequired: boolean;
-};
-
-const PersonForm = (props: Props) => {
-  const { ageRequired } = props;
-  //... the rest of the component
-}
-```
-
-The `age` field is defined like this so far:
-
-```ts
-    age: {
-      validators: [required(), min(3)]
-    },
-```
-
-Now we must only include the `required` validator if `ageRequired` is `true`.
-
-```diff ts
-    age: {
--     validators: [required(), min(3)]
-+     validators: ageRequired ? [required(), min(3)] : [required(), min(3)]
-    },
-```
-
-This works, but as you can see we repeat the `min(3)` validator because we want this regardless of
-`ageRequired`. If we had more validators we could easily forget one in the two situations. Instead
-we can use `alwaysValid` which makes it easier to create the array.
-
-```diff ts
-    age: {
--     validators: [required(), min(3)]
-+     validators: [ageRequired ? required() : alwaysValid, min(3)]
-    },
-```
-
-Now we only specify the other validators one time.
-
-> Note `alwaysValid` is not a function like the rest of the validators. This is because the other 
-> validators are functions so they can take a custom error message, but as `alwaysValid` never 
-> returns an error, it can be just a constant.

@@ -1,3 +1,17 @@
+## On this page
+- [On this page](#on-this-page)
+- [Creating a form](#creating-a-form)
+- [Define your form fields](#define-your-form-fields)
+- [Define your form and create its state](#define-your-form-and-create-its-state)
+- [Get a form manager](#get-a-form-manager)
+- [Show form fields](#show-form-fields)
+- [Validation](#validation)
+  - [Validation strategy](#validation-strategy)
+- [Handling submit](#handling-submit)
+  - [How to get the values to submit](#how-to-get-the-values-to-submit)
+
+## Creating a form
+
 Creating a form involves these steps:
 
 - Defining a type for your form fields.
