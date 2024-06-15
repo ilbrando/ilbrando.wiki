@@ -4,6 +4,7 @@
 - [Validators](#validators)
 - [How to use the builtin validators](#how-to-use-the-builtin-validators)
 - [The `alwaysValid` validator](#the-alwaysvalid-validator)
+- [Validating `boolean` values](#validating-boolean-values)
 - [Custom validation rules](#custom-validation-rules)
   - [Special note on required validator](#special-note-on-required-validator)
 
@@ -109,6 +110,43 @@ Now we only specify the other validators one time.
 > Note `alwaysValid` is not a function like the rest of the validators. This is because the other 
 > validators are functions so they can take a custom error message, but as `alwaysValid` never 
 > returns an error, it can be just a constant.
+
+## Validating `boolean` values
+
+A common use case is to have a checkbox for something like _Please accept our terms_. You want the
+user to check this checkbox before submitting the form.
+
+This can be accomplished with the `equal` validator.
+
+```ts
+const fd = useFormDefinition<FormFields>({
+  fields: {
+    name: {
+      validators: [required(), maxLength(50)]
+    },
+    age: {
+      validators: [min(3), max(125)]
+    },
+    acceptTerms: {
+      validators: [required("Please accept the terms."), equal(true, "Please accept the terms")]
+    }
+  }
+});
+```
+
+```tsx
+<Box display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
+  <FormTextField formManager={fm} fieldName="name" label="Name" />
+  <FormNumberField formManager={fm} fieldName="age" label="Age" />
+  <FormCheckbox formManager={fm} fieldName="acceptTerms" label="Please accept our terms" />
+  <Button onClick={handleSubmit}>SUBMIT</Button>
+</Box>
+```
+
+We must also use the `required` validator because all validators should allow a `null` value.
+
+![Equal validator](assets/validators-01-equal.png)
+
 
 ## Custom validation rules
 
