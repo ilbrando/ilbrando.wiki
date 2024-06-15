@@ -5,6 +5,7 @@
 - [How to use the builtin validators](#how-to-use-the-builtin-validators)
 - [The `alwaysValid` validator](#the-alwaysvalid-validator)
 - [Validating `boolean` values](#validating-boolean-values)
+- [Validating related fields](#validating-related-fields)
 - [Custom validation rules](#custom-validation-rules)
   - [Special note on required validator](#special-note-on-required-validator)
 
@@ -147,6 +148,99 @@ We must also use the `required` validator because all validators should allow a 
 
 ![Equal validator](assets/validators-01-equal.png)
 
+## Validating related fields
+
+It is easy to create validation rules that ensures some relation between two or more fields. Let create an
+example where the user should enter a persons working hours.
+
+```ts
+type FormFields = {
+  fromHours: number;
+  toHours: number;
+};
+```
+
+```ts
+const fromHoursDefaultValidators = [required(), min(5), max(23)];
+const toHoursDefaultValidators = [required(), min(5), max(23)];
+
+const fd = useFormDefinition<FormFields>({
+  fields: {
+    fromHours: {
+      validators: fromHoursDefaultValidators
+    },
+    toHours: {
+      validators: toHoursDefaultValidators
+    }
+  }
+});
+```
+
+```tsx
+<Box display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
+  <FormNumberField formManager={fm} fieldName="fromHours" label="From hours" />
+  <FormNumberField formManager={fm} fieldName="toHours" label="To hours" />
+  <Button onClick={handleSubmit}>SUBMIT</Button>
+</Box>
+```
+
+![Related fields](assets/validators-02-related.png)
+
+Both values should be between 5 and 23 and we also want `fromHours` to be less than `toHours`.
+
+```ts
+fm.onChange.fromHours = value => {
+  fm.setValidators("toHours", [...fromHoursDefaultValidators, hasValue(value) ? min(value + 1) : alwaysValid]);
+};
+
+fm.onChange.toHours = value => {
+  fm.setValidators("fromHours", [...toHoursDefaultValidators, hasValue(value) ? max(value - 1) : alwaysValid]);
+};
+```
+
+If the user enters _8_ in `fromHours` and then _7_ in `toHours` the validators reports these errors.
+
+![Related fields validators](assets/validators-03-related.png)
+
+If you think this is too intrusive you can omit one of the `onChange` handlers. This will only report the 
+error on the field you choose in the `fm.setValidators` call.
+
+![Related fields validators](assets/validators-04-related.png)
+
+> The reason it actually works when you are only changing the validators for one of the fields, is
+> because when validators are changed for one field, all the fields in the form is revalidated.
+
+This example also show some other useful concepts. We have some default validation rules for each field and
+we don't want to duplicate them in the `useFormDefinition` call and in the `fm.onChange` event handler.
+To avoid this, we create a local value `fromHoursDefaultValidators` and use it both places.
+
+Also note that we set the `min` validator twice for `toHours` field. The first time `min(5)` ensures that 
+the user can never enter a value below _5_ and the second ensures that the value is less than the value of
+the `toHours` field. We validation is performed, it occurs in the order the validators appears in the array
+and when an error is found, validation for that field is terminated.
+
+if the user enters `7` in `toHours` the validators for `fromHours` would be:
+```ts
+[required(), min(5), max(23), min(7-1)]
+```
+
+You could also supply a custom error message to the last validator.
+
+```
+[required(), min(5), max(23), min(7-1, "From hours must be less than To Hours")]
+```
+
+![Related fields validators](assets/validators-05-related.png)
+
+```ts
+fm.onChange.fromHours = value => {
+  fm.setValidators("toHours", [...fromHoursDefaultValidators, hasValue(value) ? min(value + 1, "To hours must be greater than From hours.") : alwaysValid]);
+};
+
+fm.onChange.toHours = value => {
+  fm.setValidators("fromHours", [...toHoursDefaultValidators, hasValue(value) ? max(value - 1, "From hours must be less than To hours.") : alwaysValid]);
+};
+```
 
 ## Custom validation rules
 
