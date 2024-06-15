@@ -164,6 +164,6 @@ we can use `alwaysValid` which makes it easier to create the array.
 
 Now we only specify the other validators one time.
 
-> Not `alwaysValid` is not a function like the rest of the validators. This is because the other 
+> Note `alwaysValid` is not a function like the rest of the validators. This is because the other 
 > validators are functions so they can take a custom error message, but as `alwaysValid` never 
 > returns an error, it can be just a constant.
