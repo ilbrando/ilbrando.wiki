@@ -67,7 +67,7 @@ A `FormTextField` is a Material UI `TextField` with two extra props:
 
 The `label` prop is a prop of Material UI `TextField` and is passed down to this component.
 
-![Basic form](assets/01-01-basic-form.png)
+![Basic form](https://github.com/ilbrando/simple-form/wiki/assets/01-01-basic-form.png)
 
 With the above you have two form fields which accepts input and updates the form state.
 
