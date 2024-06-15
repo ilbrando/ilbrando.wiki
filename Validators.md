@@ -38,8 +38,9 @@ const fd = useFormDefinition<FormFields>({
 });
 ```
 
-This is because when the validators are invoked without any arguments they use the error messages from
-`simple-form`, but you can override this with a custom message.
+Some validators takes some configuration parameters, but they all take an optional `errorMessage` as the last parameter. If 
+you call them without the `errorMessage` parameter, they use the error messages from `simple-form`, but you have the
+opportunity to override it  with a custom message.
 
 ```diff ts
 const fd = useFormDefinition<FormFields>({
@@ -83,12 +84,12 @@ The `age` field is defined like this so far:
   },
 ```
 
-Now we must only include the `required` validator if `ageRequired` is `true`.
+We only want to include the `required` validator if `ageRequired` is `true`.
 
 ```diff ts
   age: {
 -   validators: [required(), min(3)]
-+   validators: ageRequired ? [required(), min(3)] : [required(), min(3)]
++   validators: ageRequired ? [required(), min(3), max(125)] : [min(3), max(125)]
   },
 ```
 
@@ -99,7 +100,7 @@ we can use `alwaysValid` which makes it easier to create the array.
 ```diff ts
   age: {
 -   validators: [required(), min(3)]
-+   validators: [ageRequired ? required() : alwaysValid, min(3)]
++   validators: [ageRequired ? required() : alwaysValid, min(3), max(125)]
   },
 ```
 
@@ -114,7 +115,7 @@ Now we only specify the other validators one time.
 If the validators from `simple-form` aren't sufficient, you can easily create your own.
 
 Your validator must be a `Validator<T>` where `T` is the type it is validating - this ensures you can't by mistake
-apply it to a text field.
+apply it to a field of another type than `T`.
 
 The validator should return `undefined` if there are no errors and an error message otherwise. The validator should not
 return any errors if the value is `null` (because this should be handled by the `required` validator).

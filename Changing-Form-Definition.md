@@ -109,7 +109,7 @@ With this change `companyName` and `jobTitle` are disabled whenever `isEmployed`
 We also set the initial value of `isEmployed` to false. This isn't really necessary because we consider
 `null` to mean `false`, but it makes all the relationship between the initial values a bit more clear.
 
-> You must be aware that when you set an event handler `fm.onChange.isEmployed, you are setting a
+> You must be aware that when you set an event handler `fm.onChange.isEmployed`, you are setting a
 > property, not adding a handler. If you set it again somewhere else in your code the first value will
 > be lost. I recommend only setting these in one place in the code and typically right after the
-> `getFormManager` call.
+>  `getFormManager` call.
