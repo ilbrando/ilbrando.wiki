@@ -61,7 +61,7 @@ return value from `useFormDefinition` and a boolean `isSubmitting` (more on the 
 
 ## Show form fields
 
-The example below uses the form controls from `@ilbrando/simple-form-material-ui`.
+The example below uses the form controls from `@ilbrando/simple-form-joy`.
 
 ```tsx
 <>
@@ -70,7 +70,7 @@ The example below uses the form controls from `@ilbrando/simple-form-material-ui
 </>
 ```
 
-A `FormTextField` is a Material UI `TextField` with two extra props:
+A `FormTextField` is a component combining Joy `FormControl`, `FormLabel` and `Input` and takes two extra props:
 
 - `formManager`- the form manager you just created.
 - `fieldName` - the name from your `FormFields` this component handles.
@@ -79,9 +79,9 @@ A `FormTextField` is a Material UI `TextField` with two extra props:
 > only props of a type the form control handles. This means when using `FormNumberField` you
 > can only choose props of type `number` (`age` in the example).
 
-The `label` prop is a prop of Material UI `TextField` and is passed down to this component.
+The `label` prop is a prop of Joy `FormLabel` and is passed down to this component.
 
-![Basic form](assets/01-01-basic-form.png)
+![Basic form](assets/create-basic-form-01.png)
 
 With the above you have two form fields which accepts input and updates the form state.
 
@@ -120,7 +120,7 @@ NONE.
 With the above changes the components show a `*` next to the label (because the fields are required) and enforces the
 validation rules.
 
-![Validation](assets/01-02-validation.png)
+![Validation](assets/create-basic-form-02.png)
 
 > The validation rules included in `simple-form` are functions which returns a validator (also a function). This
 > is because they all take an optional custom error message as a parameter. You could use `required("Some error message")`
