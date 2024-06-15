@@ -1,5 +1,3 @@
-## Create a basic form
-
 Creating a form involves these steps:
 
 - Defining a type for your form fields.
