@@ -106,7 +106,7 @@ NONE.
 With the above changes the components show a `*` next to the label (because the fields are required) and enforces the
 validation rules.
 
-![Validation](assets/01-02-validation.png)
+![Validation](https://github.com/ilbrando/simple-form/wiki/assets/01-02-validation.png)
 
 > The validation rules included in `simple-form` are functions which returns a validator (also a function). This
 > is because they all take an optional custom error message as a parameter. You could use `required("Some error message")`
