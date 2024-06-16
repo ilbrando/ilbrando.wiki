@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Create Basic Form](Create-Basic-Form)
-- [Changing Form Definition](Changing-Form-Definition)
+- [Changing Form Definition](changing-form-definition)
 - [Validators](Validators)
 - [Field Values](Field-Values)
 - [Create Form Components](Create-Form-Components)
