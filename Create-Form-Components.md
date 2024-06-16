@@ -1,9 +1,9 @@
 **On this page**
 
-- [Creating form components](#creating-form-components)
+- [Create form components](#create-form-components)
   - [Component errors](#component-errors)
 
-## Creating form components
+## Create form components
 
 Creating form components is required by `simple-form`, but it also comes with a lot of benefits, because they make it easy to
 create forms, the forms look and behave the same throughout the system, if something needs to be changed, it can be done in

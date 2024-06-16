@@ -79,6 +79,8 @@ fm.onChange.isEmployed = value => {
 };
 ```
 
+> Disabled fields does't participate in validation and is `null` in `fm.values`.
+
 With this change `companyName` and `jobTitle` are disabled whenever `isEmployed` is changed to 
 `true`. But we also need to set the initial state because otherwise they will be enabled until
 `isEmployed` is changed.
