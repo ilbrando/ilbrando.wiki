@@ -243,4 +243,4 @@ extra argument - the component error message.
 
 ![Component error](assets/create-form-components-01-component-error.png)
 
-Instead of hard coding the error message, you can use the localization system - see more below.
+Instead of hard coding the error message, you can use the [localization system](Localization).

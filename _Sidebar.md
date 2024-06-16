@@ -2,3 +2,5 @@
 - [Create Basic Form](Create-Basic-Form)
 - [Changing Form Definition](Changing-Form-Definition)
 - [Validators](Validators)
+- [Create Form Components](Create-Form-Components)
+- [Localization](Localization)
