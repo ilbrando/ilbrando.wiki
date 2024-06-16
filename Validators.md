@@ -144,13 +144,14 @@ const fd = useFormDefinition<FormFields>({
 </Box>
 ```
 
-We must also use the `required` validator because all validators should allow a `null` value.
+We must also use the `required` validator because all other validators should not report an
+error for a `null` value.
 
 ![Equal validator](assets/validators-01-equal.png)
 
 ## Validating related fields
 
-It is easy to create validation rules that ensures some relation between two or more fields. Let create an
+It is easy to create validation rules that ensures some relation between two or more fields. Let's create an
 example where the user should enter a persons working hours.
 
 ```ts
@@ -161,16 +162,15 @@ type FormFields = {
 ```
 
 ```ts
-const fromHoursDefaultValidators = [required(), min(5), max(23)];
-const toHoursDefaultValidators = [required(), min(5), max(23)];
+const defaultValidators = [required(), min(5), max(23)];
 
 const fd = useFormDefinition<FormFields>({
   fields: {
     fromHours: {
-      validators: fromHoursDefaultValidators
+      validators: defaultValidators
     },
     toHours: {
-      validators: toHoursDefaultValidators
+      validators: defaultValidators
     }
   }
 });
@@ -190,11 +190,11 @@ Both values should be between 5 and 23 and we also want `fromHours` to be less t
 
 ```ts
 fm.onChange.fromHours = value => {
-  fm.setValidators("toHours", [...fromHoursDefaultValidators, hasValue(value) ? min(value + 1) : alwaysValid]);
+  fm.setValidators("toHours", [...defaultValidators, hasValue(value) ? min(value + 1) : alwaysValid]);
 };
 
 fm.onChange.toHours = value => {
-  fm.setValidators("fromHours", [...toHoursDefaultValidators, hasValue(value) ? max(value - 1) : alwaysValid]);
+  fm.setValidators("fromHours", [...defaultValidators, hasValue(value) ? max(value - 1) : alwaysValid]);
 };
 ```
 
@@ -202,45 +202,36 @@ If the user enters _8_ in `fromHours` and then _7_ in `toHours` the validators r
 
 ![Related fields validators](assets/validators-03-related.png)
 
-If you think this is too intrusive you can omit one of the `onChange` handlers. This will only report the 
-error on the field you choose in the `fm.setValidators` call.
+This may look a little intrusive. We can make it better by having custom error messages.
 
-![Related fields validators](assets/validators-04-related.png)
-
-> The reason it actually works when you are only changing the validators for one of the fields, is
-> because when validators are changed for one field, all the fields in the form is revalidated.
-
-This example also show some other useful concepts. We have some default validation rules for each field and
-we don't want to duplicate them in the `useFormDefinition` call and in the `fm.onChange` event handler.
-To avoid this, we create a local value `fromHoursDefaultValidators` and use it both places.
-
-Also note that we set the `min` validator twice for `toHours` field. The first time `min(5)` ensures that 
-the user can never enter a value below _5_ and the second ensures that the value is less than the value of
-the `toHours` field. We validation is performed, it occurs in the order the validators appears in the array
-and when an error is found, validation for that field is terminated.
-
-if the user enters `7` in `toHours` the validators for `fromHours` would be:
 ```ts
-[required(), min(5), max(23), min(7-1)]
-```
+fm.onChange.fromHours = value => {
+  fm.setValidators("toHours", [...defaultValidators, hasValue(value) ? min(value + 1, "To hours must be greater than From hours.") : alwaysValid]);
+};
 
-You could also supply a custom error message to the last validator.
-
-```
-[required(), min(5), max(23), min(7-1, "From hours must be less than To Hours")]
+fm.onChange.toHours = value => {
+  fm.setValidators("fromHours", [...defaultValidators, hasValue(value) ? max(value - 1, "From hours must be less than To hours.") : alwaysValid]);
+};
 ```
 
 ![Related fields validators](assets/validators-05-related.png)
 
-```ts
-fm.onChange.fromHours = value => {
-  fm.setValidators("toHours", [...fromHoursDefaultValidators, hasValue(value) ? min(value + 1, "To hours must be greater than From hours.") : alwaysValid]);
-};
+This example also shows some other useful concepts. We have some default validation rules for each field and
+we don't want to duplicate them in the `useFormDefinition` call and in the `fm.onChange` event handler.
+To avoid this, we create a local variable `defaultValidators` and use it in both cases of the ternary expression.
 
-fm.onChange.toHours = value => {
-  fm.setValidators("fromHours", [...toHoursDefaultValidators, hasValue(value) ? max(value - 1, "From hours must be less than To hours.") : alwaysValid]);
-};
+Also note that we set the `min` validator twice for the `toHours` field. The first time `min(5)` ensures that 
+the user can never enter a value below _5_ and the second ensures that the value is less than the value of
+the `toHours` field. When validation is performed, it occurs in the order the validators appears in the array
+and when an error is found, validation for that field is terminated.
+
+If the user enters _7_ in `toHours` the validators for `fromHours` would be:
+```ts
+[required(), min(5), max(23), min(6)]
 ```
+
+> This could of course also be accomplished by only using `min` once and calculate the minimum value
+> `Math.max(5, 7-1)`, but this wouldn't make it possible to reuse `defaultValidators`.
 
 ## Custom validation rules
 
@@ -266,7 +257,7 @@ mustBeOdd: {
 }
 ```
 
-If you are exporting the validator and intent to use it other places, you should create it like the builtin validators, 
+If you are exporting the validator and intent to use it in other places, you should create it like the builtin validators, 
 taking a parameter for an optional custom error message.
 
 ```ts
