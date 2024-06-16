@@ -1,5 +1,4 @@
-## On this page
-- [On this page](#on-this-page)
+**On this page**
 - [Changing Form Definition](#changing-form-definition)
 - [Change the validators dynamically](#change-the-validators-dynamically)
 - [Disabling fields](#disabling-fields)

@@ -1,5 +1,4 @@
-## On this page
-- [On this page](#on-this-page)
+**On this page**
 - [Creating a form](#creating-a-form)
 - [Define your form fields](#define-your-form-fields)
 - [Define your form and create its state](#define-your-form-and-create-its-state)

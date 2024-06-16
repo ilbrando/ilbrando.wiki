@@ -1,6 +1,5 @@
-## On this page
+**On this page**
 
-- [On this page](#on-this-page)
 - [Validators](#validators)
 - [How to use the builtin validators](#how-to-use-the-builtin-validators)
 - [The `alwaysValid` validator](#the-alwaysvalid-validator)
