@@ -1,9 +1,9 @@
 **On this page**
-- [Changing Form Definition](#changing-form-definition)
+- [Change Form Definition](#change-form-definition)
 - [Change the validators dynamically](#change-the-validators-dynamically)
 - [Disabling fields](#disabling-fields)
 
-## Changing Form Definition
+## Change Form Definition
 
 Often the form definition is static like this:
 
