@@ -2,6 +2,7 @@
 - [Change Form Definition](#change-form-definition)
 - [Change the validators dynamically](#change-the-validators-dynamically)
 - [Disabling fields](#disabling-fields)
+- [When disabling fields you might not need to change the validators](#when-disabling-fields-you-might-not-need-to-change-the-validators)
 
 ## Change Form Definition
 
@@ -44,7 +45,7 @@ them required when the person is not employed.
 
 ## Change the validators dynamically
 
-We want to change the validation rules when `isEmployed` changes. We can do this with ´fm.onChange`
+We want to change the validation rules when `isEmployed` changes. We can do this with `fm.onChange`
 which has an event handler for each field.
 
 ```ts
@@ -114,3 +115,42 @@ We also set the initial value of `isEmployed` to false. This isn't really necess
 > property, not adding a handler. If you set it again somewhere else in your code the first value will
 > be lost. I recommend only setting these in one place in the code and typically right after the
 >  `getFormManager` call.
+
+## When disabling fields you might not need to change the validators
+
+In the above example we first implemented the validators where changed when `isEmployed` changed and
+later we added that `companyName` and `jobTitle` should be disabled when the person is not 
+employed. As disabled fields doesn't participate in validation we can actually create the form
+definition with static validators and only handle disabling the fields.
+
+```ts
+const fd = useFormDefinition<FormFields>({
+  fields: {
+    name: {
+      validators: [required(), maxLength(20)]
+    },
+    age: {
+      validators: [required(), min(3)]
+    },
+    isEmployed: {
+      initialValue: false
+    },
+    companyName: {
+      initialIsDisabled: true,
+      validators: [required()]
+    },
+    jobTitle: {
+      initialIsDisabled: true,
+      validators: [required()]
+    }
+  }
+});
+```
+
+```ts
+fm.onChange.isEmployed = value => {
+  const isEnabled = value ?? false; // Null is considered the same as false.
+  fm.setIsDisabled("companyName", !isEnabled);
+  fm.setIsDisabled("jobTitle", !isEnabled);
+};
+```

@@ -24,9 +24,9 @@ A common use case for this is disabling the submit button. When creating a new e
 the submit button, because clicking it should reveal all errors (this happens when you call `fm.validateForm`). If
 you disable the button, the user has no way of knowing why it is disabled.
 
-When editing an existing entity however it is ok to disable the submit button until the makes some changes. This
-indicates to the user, that there aren't anything to save and the only way an error can occur is if the user enters
-an invalid value and then this is shown right away.
+When editing an existing entity however it is ok to disable the submit button until the user makes some changes.
+This indicates to the user, that there aren't anything to save and the only way an error can occur is if the
+user enters an invalid value and then this is shown right away.
 
 You should also take `isSubmitting` state into account.
 

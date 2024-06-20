@@ -130,7 +130,7 @@ validation rules.
 A field has an array of validators. They are executed in the order they appear in the array and the validation for a field
 is terminated when a validator returns an error.
 
-All validation errors aren't shown right away because this would mean a user would be presented with a lot of errors
+Validation errors for all fields aren't shown right away because this would mean a user would be presented with a lot of errors
 before beginning filling out the form. Instead validation errors are first shown when a field is touched (it's value has been changed).
 
 When a form is submitted the first thing to do is to validate all fields. This is done with the form manager `fm.validateForm()`
