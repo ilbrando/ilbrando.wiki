@@ -6,7 +6,7 @@ There are several open source form libraries for React which are all
 fine and do solve the most common problems, but when you move into more complicated
 scenarios they can be difficult to use. Often this is because they hide the state from you
 and some of them are also assuming your form fields are inside `form` elements, which isn't
-necessary the case in complex situations like guides with multiple pages and sub forms.
+necessarily the case in complex situations like guides with multiple pages and sub forms.
 
 `simple-form` is created based on the concept that you own the form state and `simple-form`
 provides some helpers which makes managing your form easy. This is actually the 4th 
