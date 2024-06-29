@@ -12,7 +12,7 @@ inside this.
 
 ```tsx
 <LocalizationProvider value={{ locale: "daDK" }}>
-  // Your application goes here
+  // Your application goes here.
 </LocalizationProvider>
 ```
 
