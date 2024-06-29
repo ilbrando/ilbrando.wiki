@@ -22,7 +22,7 @@ Creating a form involves these steps:
 
 ## Define your form fields
 
-You must define the fields for your form.
+You must create a type for the fields for your form.
 
 ```ts
 type FormFields = {
