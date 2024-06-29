@@ -96,7 +96,7 @@ export const FormInput = function <TFields, TFieldName extends PropKeysOf<TField
 ```
 
 The `getEditor` function is a helper from `simple-form` which is useful when creating form components. Notice we are decomposing
-`props` and extracting `formManager, fieldName, disabled`. The `...rest` of the `props` are given to the builtin `input`
+`props` and extracting `formManager, fieldName, disabled`. The `...rest` of the `props` are passed down to the builtin `input`
 component.
 
 We then set the `value` prop on the `input` component. The value can be `null` and we want this to be an empty string in the
