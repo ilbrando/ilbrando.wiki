@@ -6,7 +6,7 @@
 
 ## Change Form Definition
 
-Often the form definition is static like this:
+Often the form definition is constant like this:
 
 ```ts
 type FormFields = {
