@@ -81,7 +81,7 @@ The `age` field is defined like this so far:
 
 ```ts
   age: {
-    validators: [required(), min(3)]
+    validators: [required(), min(3), max(125)]
   },
 ```
 
@@ -89,18 +89,18 @@ We only want to include the `required` validator if `ageRequired` is `true`.
 
 ```diff ts
   age: {
--   validators: [required(), min(3)]
+-   validators: [required(), min(3), max(125)]
 +   validators: ageRequired ? [required(), min(3), max(125)] : [min(3), max(125)]
   },
 ```
 
-This works, but as you can see we repeat the `min(3)` validator because we want this regardless of
+This works, but as you can see we repeat the `min(3), max(125)` validators because we want this regardless of
 `ageRequired`. If we had more validators we could easily forget one in the two situations. Instead
 we can use `alwaysValid` which makes it easier to create the array.
 
 ```diff ts
   age: {
--   validators: [required(), min(3)]
+-   validators: [required(), min(3), max(125)]
 +   validators: [ageRequired ? required() : alwaysValid, min(3), max(125)]
   },
 ```
