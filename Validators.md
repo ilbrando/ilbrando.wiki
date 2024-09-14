@@ -136,8 +136,8 @@ const fd = useFormDefinition<FormFields>({
 
 ```tsx
 <Box display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
-  <FormTextField formManager={fm} fieldName="name" label="Name" />
-  <FormNumberField formManager={fm} fieldName="age" label="Age" />
+  <FormText formManager={fm} fieldName="name" label="Name" />
+  <FormNumber formManager={fm} fieldName="age" label="Age" />
   <FormCheckbox formManager={fm} fieldName="acceptTerms" label="Please accept our terms" />
   <Button onClick={handleSubmit}>SUBMIT</Button>
 </Box>
@@ -177,8 +177,8 @@ const fd = useFormDefinition<FormFields>({
 
 ```tsx
 <Box display="flex" flexDirection="column" alignItems="flex-start" gap={1}>
-  <FormNumberField formManager={fm} fieldName="fromHours" label="From hours" />
-  <FormNumberField formManager={fm} fieldName="toHours" label="To hours" />
+  <FormNumber formManager={fm} fieldName="fromHours" label="From hours" />
+  <FormNumber formManager={fm} fieldName="toHours" label="To hours" />
   <Button onClick={handleSubmit}>SUBMIT</Button>
 </Box>
 ```

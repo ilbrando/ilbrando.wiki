@@ -80,8 +80,8 @@ Render the form fields.
 
 ```tsx
 <>
-  <FormTextField formManager={fm} fieldName="name" label="Name" />
-  <FormNumberField formManager={fm} fieldName="age" label="Age" />
+  <FormText formManager={fm} fieldName="name" label="Name" />
+  <FormNumber formManager={fm} fieldName="age" label="Age" />
 </>
 ```
 
